@@ -5,5 +5,7 @@ While Selenium provides its own simple simulated browser, it is not a very relia
 A Web user interface consists of _elements_. When users do anything with the interface, they usually interact with some particular element. For example, if one clicks a button, the button is an element. But elements do not exist in isolation, and to interact with them automatically, you need to understand how elements are organized into a page "under the bonnet". 
 
 [[Concept: the Document Object Model (DOM), elements, attributes]]
+
 [[Concept: a first look at inspecting a page in a browser]]
+
 [[Concept: "Macro recording" vs. Manual coding; introduction to resilience]]
