@@ -16,3 +16,5 @@ The clearly defined tech aspect, however, is not everything. Because Web UIs are
 [[Tech: JavaScript execution]]
 
 [[Tech: mouse and keyboard actions]]
+
+TODO: frames, waits
