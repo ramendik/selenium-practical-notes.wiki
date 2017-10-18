@@ -6,30 +6,40 @@ When you see the inspected DOM, you can scroll it and hover over, or click, diff
 
 For example, let us examine the Application Dashboard in IBM Application Performance Management (publicly available SaaS version as of October 2017).
 
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/apminspect1.png)
 
 Let us examine the My Components panel under All My Applications. We right-click My Components and select Inspect.
 
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/apminspect2.png)
 
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/apminspect3.png)
 
 We can "mouse over" HTML elements in the Inspect pane and the corresponding Web elements are highlighted in the UI.
 
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/apminspect4.png)
 
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/apminspect5.png)
 
 The ▶ symbol means that there are elements under this element and they are not displayed (_collapsed_). By clicking the ▶ symbol, you can _expand_ an element, displaying its child elements.
 
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/apminspect6.png)
+
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/apminspect7.png)
 
 With all sorts of window sizes and trimming/scrolling issues, reading the DOM in the Inspect window can be tricky. So you can move the part that interests you into Notepad++:
 
 * Find the top element for the interesting part. In this example, we use the My components pane again.
 * Right-click the element and select Copy > OuterHTML
 
-
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/apminspect8.png)
 
 In Notepad++ create a new document and Paste
 
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/apminspect9.png)
 
 In the main menu of Notepad++, select Language > XML, then Plugins > XML Tools > Pretty print (XML only – with line breaks). You will get a well-arranged view of the required part of the DOM.
 
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/apminspect10.png)
 
 You can view sample videos to understand the Inspect tool better. For example:
 
