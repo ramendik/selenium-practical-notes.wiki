@@ -21,7 +21,7 @@ You can find all locators here: https://seleniumhq.github.io/selenium/docs/api/j
 
 With simple searches (like id, class name, tag name) your code is easy to write and easy to understand. And you can do 80% of the work using simple searches, not XPath, with reasonable ease. When starting out with WebDriver, it is best to "cut your teeth" without XPath when at all possible, even if sometimes this means finding multiple elements and then looping through them to filter by attributes or text. 
 
-== Finding multiple elements
+## Finding multiple elements
 
 You might notice that most locators can point to more than one element. While the id attribute is supposed to be unique, there can be many elements with the same class name or the same tag name.
 
