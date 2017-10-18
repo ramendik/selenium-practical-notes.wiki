@@ -6,6 +6,11 @@ The document is a reflection of the experience that Mikhail Ramendik gathered ov
 
 The required tools are Eclipse Neon (Oxygen will probably work), a v8 JVM (configured in Eclipse), and Notepad++. Setting them up is not covered. Setting up a Selenium build is covered very briefly.
 
+[[Concept: introduction]]
+
+[[Tech: introduction]]
+
+
 The following license applies to the entire content of this wiki, with documentation being a kind of software:
 
 Copyright (c) 2017 Mikhail Ramendik, with permission from IBM
