@@ -1,0 +1,73 @@
+If twenty years ago we heard of the bandwidths and computing power of today, we would assume that response in common UIs would become instantaneous. Sadly, this did not come to pass, and things in a Web UI normally take time to appear. Because modern AJAX UIs are dynamic, the fact that a page has loaded does not mean all elements are already available.
+
+Delays of a second or less are often not noticed by the user. But even these small delays are important for selenium code because it executed instantly. So by default, when you try to find an element, WebDriver checks the _present_ state of the DOM. And what if the element is not there yet? What if it will appear in a quarter of a second? An `ElementNotFoundException` is thrown. Such exceptions can be frustrating.
+
+Other things in UIs might require waiting, too. For example, an entire panel might need to be rendered completely before a certain button becomes responsive. The button itself might be drawn earlier, but not become clickable while the rest of the panel renders.
+
+Several mechanisms for waiting are available in Selenium WebDriver. We describe the mechanisms here; we add more information about using them for some tricky cases in [[Art: waiting]].
+
+== Implicit wait
+
+The implicit wait is a WebDriver feature that simply continues to search for an element if one was not found at first. The implicit wait timeout is set to zero by default, disabling this feature.
+
+You can set a different value, for example, 20 seconds. Then, when your code has a `FindElement` call and the element is not found, an exception is not thrown at once. Instead, for 20 seconds WebDriver tries again and again to find the element using the same locator (for example, id, class name, or xpath). If the element is eventually found, execution of the code continues uninterrupted. If the element is not found duting the timeout, an `ElementNotFoundException` is finally thrown.
+
+== Explicit wait
+
+As opposite to implicit waits, all other waits in the context of Selenium are called "explicit waits".
+
+=== Timed wait
+
+The simplest explicit wait is the timed wait. For example, the following code waits one second:
+
+```java
+thread.sleep(1000)
+```
+
+Note that `thread.sleep()` is defined as throwing `InterruptException`, so you often have to provide a try-catch block to avoid a compilation issue. As timed waits are often required in a Selenium test routine, you might do well to well a universal utility method for a timed wait. The method can also log the wait; this is useful when observing the execution of a test in real time. (When you observe the execution and nothing seems to happen for a time, the "waiting N seconds" logging message provides some certainty).
+
+=== WebDriverWait (fluent wait)
+
+WebDriver defines a versatile mechanism for waiting called "fluent wait". 
+
+Under the hood, this mechanism involves creating a condition class, which implements the `ExpectedCondition` interface; the fluent wait polls the condition object every 500 milliseconds. However, usually you do not need to define conditions. The `ExpectedConditions` class provides "canned" common conditions.
+
+WebDriver implements the fluent wait as the `FluentWait` class. But its implementation that is most useful for Web element waits is known as `WebDriverWait`. (By default, a `FluentWait` wait will stop when any exception is thrown; `WebDriverWait` will not stop on `ElementNotFoundException`, which is the required behaviour when waiting for Web elements).
+
+Here is an example that waits for an element with `id="example"` to appear _and become clickable_. The WebElement representing this element is saved. If the event does not happen in 20 seconds, a `TimeoutException` is thrown. 
+
+```java
+WebElement exampleElement = (new WebDriverWait(driver, 20)).until(ExpectedConditions.	elementToBeClickable(By.id("example")));
+```
+
+For a full list of the conditions available in `ExpectedConditions`, see https://seleniumhq.github.io/selenium/docs/api/java/org/openqa/selenium/support/ui/ExpectedConditions.html
+
+=== Defining custom conditions
+
+Sometimes the conditions in `ExpectedConditions` are not sufficient. In this case you have to create your own condition classes.
+
+A condition class can implement either `ExpectedCondition<WebElement>` or `ExpectedCondition<Boolean>` . Use `ExpectedCondition<WebElement>` if your wait expects a certain element to appear and the code needs to save the element (as in the example above). Use `ExpectedCondition<Boolean>` if you simply need to wait for an event (for example, if something needs to _dis_appear).
+
+The method that is polled is `apply (WebDriver driver)` . With `ExpectedCondition<WebElement>`, `apply()` returns an element at the end of the wait, **null** if the wait is to continue. With `ExpectedCondition<boolean>`, `apply()` returns **true** at the end of the wait, **false** if the wait is to continue. 
+
+The class also needs a constructor that saves the configuration for the wait (such as a By locator). Another required method is `toString()` that returns a string representation of the wait, used for Selenium logging and for messages in exceptions.
+
+You can review the following sample conditions.
+
+==== Wait for all elements to disappear or become invisible
+
+Selenium does provide `ExpectedConditions.invisibilityOfElementLocated(By locator)` , but there is, as far as Mikhail Ramendik is aware as of 2017, a problem with it. If a new element fitting the locator appears while the wait is ongoing, the wait will not notice it.
+
+For example, if elements A and B match the locator and are visible at the start of the wait, the wait will continue until they are both invisible or disappear. But if, while A and B are still visible, element C appears and also matches the locator, it is not noticed. Then A and B disappear but C stays visible; the wait should continue, but it ends.
+
+You can review a custom condition that constantly checks for new elements matching the locator at https://github.com/ramendik/selenium-practical-notes/blob/master/sample-code/ConditionAllInvisible.java . It implements `ExpectedCondition<boolean>` .
+
+Example of using this condition:
+
+```java
+WebElement exampleElement = (new WebDriverWait(driver, 20)).until(new ConditionAllInvisible(By.className("spinner")));
+```
+
+This example waits until all elements with class `spinner` disappear or become invisible. If any element like that is still present after 20 seconds, a `TimeoutException` is thrown. 
+
+
