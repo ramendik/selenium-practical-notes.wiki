@@ -70,4 +70,19 @@ WebElement exampleElement = (new WebDriverWait(driver, 20)).until(new ConditionA
 
 This example waits until all elements with class `spinner` disappear or become invisible. If any element like that is still present after 20 seconds, a `TimeoutException` is thrown. 
 
+#### Wait for an element inside a frame to appear and become clickable 
+
+It should be easy with Selenium WebDriver to switch into a frame and then wait for an element to appear and become clickable in it. Switching into a frame is standard and `ExpectedConditions.elementToBeClickable()` is also standard.
+
+However, in an AJAX UI that takes a long time to render, sometimes the frame itself can disappear and reappear during the wait. In some cases, specifically with GeckoDriver, as of 2017 it caused the wait to throw a premature exception.
+
+You can review a custom condition that waits for an element within a frame to become clickable inside a frame. The locators for the element (within the frame) and for the frame (within the main DOM) are provided. Note that upon return WebDriver is switched into the frame. https://github.com/ramendik/selenium-practical-notes/blob/master/sample-code/ConditionClickableInFrame.java . This condition class implements `ExpectedCondition<boolean>` .
+
+Example of using this condition:
+
+```java
+WebElement exampleElement = (new WebDriverWait(driver, 20)).until(new ConditionClickableInFrame(By.className("welcome"), By.id("contentframe")));
+```
+
+This example waits until an element with class `"welcome"` appears and is clickable within the `frame` or `iframe` element with `id="contentframe"` ; the frame element itself can disappear and reappear without disrupting the wait. If such an element is not present after 20 seconds, a `TimeoutException` is thrown. 
 
