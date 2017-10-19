@@ -1,4 +1,4 @@
-In HTML, a _frame_ is a way to include an HTML document in another HTML document. `Two tags are used for frames, the older `<frame>` (deprecated for HTML5) and the new and shiny `<iframe>` for "inline frame". And while a `<frame>` is usually easy to recognize on the screen (such frames tend to have visible borders), an `<iframe>` can be anywhere. The AJAX code can make any part of the UI an iframe, and this is done fairly often.
+In HTML, a _frame_ is a way to include an HTML document in another HTML document. Two tags are used for frames, the older `<frame>` (deprecated for HTML5) and the new and shiny `<iframe>` for "inline frame". And while a `<frame>` is usually easy to recognize on the screen (such frames tend to have visible borders), an `<iframe>` can be anywhere. The AJAX code can make any part of the UI an iframe, and this is done fairly often.
 
 The contents of an iframe are visible in the Inspect window as a normal part of the DOM tree.
 
