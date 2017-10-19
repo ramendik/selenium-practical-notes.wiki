@@ -37,7 +37,7 @@ WebDriver implements the fluent wait as the `FluentWait` class. But its implemen
 Here is an example that waits for an element with `id="example"` to appear _and become clickable_. The WebElement representing this element is saved. If the event does not happen in 20 seconds, a `TimeoutException` is thrown. 
 
 ```java
-WebElement exampleElement = (new WebDriverWait(driver, 20)).until(ExpectedConditions.	elementToBeClickable(By.id("example")));
+WebElement exampleElement = (new WebDriverWait(driver, 20)).until(ExpectedConditions.elementToBeClickable(By.id("example")));
 ```
 
 For a full list of the conditions available in `ExpectedConditions`, see https://seleniumhq.github.io/selenium/docs/api/java/org/openqa/selenium/support/ui/ExpectedConditions.html
