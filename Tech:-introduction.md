@@ -19,4 +19,7 @@ The clearly defined tech aspect, however, is not everything. Because Web UIs are
 
 [[Tech: frames (and finding them)]]
 
-TODO: waits, exceptions
+[[Tech: waits]]
+
+
+TODO: screenshots, exceptions
