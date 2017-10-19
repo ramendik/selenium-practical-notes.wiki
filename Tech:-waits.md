@@ -1,6 +1,6 @@
 If twenty years ago we heard of the bandwidths and computing power of today, we would assume that response in common UIs would become instantaneous. Sadly, this did not come to pass, and things in a Web UI normally take time to appear. Because modern AJAX UIs are dynamic, the fact that a page has loaded does not mean all elements are already available.
 
-Delays of a second or less are often not noticed by the user. But even these small delays are important for selenium code because it executed instantly. So by default, when you try to find an element, WebDriver checks the _present_ state of the DOM. And what if the element is not there yet? What if it will appear in a quarter of a second? An `ElementNotFoundException` is thrown. Such exceptions can be frustrating.
+Delays of a second or less are often not noticed by the user. But even these small delays are important for selenium code because it executed instantly. So by default, when you try to find an element, WebDriver checks the _present_ state of the DOM. And what if the element is not there yet? What if it will appear in a quarter of a second? A `NoSuchElementException` is thrown. Such exceptions can be frustrating.
 
 Other things in UIs might require waiting, too. For example, an entire panel might need to be rendered completely before a certain button becomes responsive. The button itself might be drawn earlier, but not become clickable while the rest of the panel renders.
 
@@ -10,7 +10,7 @@ Several mechanisms for waiting are available in Selenium WebDriver. We describe 
 
 The implicit wait is a WebDriver feature that simply continues to search for an element if one was not found at first. The implicit wait timeout is set to zero by default, disabling this feature.
 
-You can set a different value, for example, 20 seconds. Then, when your code has a `FindElement` call and the element is not found, an exception is not thrown at once. Instead, for 20 seconds WebDriver tries again and again to find the element using the same locator (for example, id, class name, or xpath). If the element is eventually found, execution of the code continues uninterrupted. If the element is not found duting the timeout, an `ElementNotFoundException` is finally thrown.
+You can set a different value, for example, 20 seconds. Then, when your code has a `FindElement` call and the element is not found, an exception is not thrown at once. Instead, for 20 seconds WebDriver tries again and again to find the element using the same locator (for example, id, class name, or xpath). If the element is eventually found, execution of the code continues uninterrupted. If the element is not found duting the timeout, a `NoSuchElementException` is finally thrown.
 
 ## Explicit wait
 
