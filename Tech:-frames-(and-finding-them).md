@@ -18,13 +18,13 @@ If `driver` contains your WebDriver instance and `frameElement` contains the Web
 driver.switchTo().frame(frameElement);
 ```
 
-To switch out of any frame into the main DOM:
+To switch out of any frame into the main DOM (this call does not create any problems if WebDriver is already switched to the main DOM):
 
 ```java
 driver.switchTo().defaultContent();
 ```
 
-In your routine that switches into a frame, you need to find the frame first. But if WebDriver is already switched into this frame (or another frame), it can not find the frame. It is best practice to have a routine that works at all times in order avoid things breaking down after a code change down the line. For example, the following code switches into the iframe with `id="contentFrame"`, which can be seen on the screenshot above.
+In your routine that switches into a frame, you need to find the frame first. But if WebDriver is already switched into this frame (or another frame), it can not find the frame. It is best practice to have a routine that works at all times in order avoid things breaking down after a code change down the line; so, in this case, switch out of any frames then find the frame. For example, the following code switches into the iframe with `id="contentFrame"`, which can be seen on the screenshot above.
 
 ```java
 driver.switchTo().defaultContent();
