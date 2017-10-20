@@ -94,7 +94,7 @@ WebElement exampleElement = (new WebDriverWait(driver, 20)).until(new ConditionC
 
 This example waits until an element with class `"welcome"` appears and is clickable within the `frame` or `iframe` element with `id="contentframe"` ; the frame element itself can disappear and reappear without disrupting the wait. If such an element is not present after 20 seconds, a `TimeoutException` is thrown. 
 
-== Implicit and explicit waits in the same code
+## Implicit and explicit waits in the same code
 
 Obviously, WebDriverWait can achieve much more diverse kinds of waiting than the use of implicit wait timeouts. Implicit waits works only when searching for an element. It does not allow waiting for an element to become visible, to disappear, and so on.
 
