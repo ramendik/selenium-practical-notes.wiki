@@ -52,3 +52,5 @@ When you create the driver object, a browser window opens. To interact with a UI
 driver.manage().timeouts().pageLoadTimeout(300, TimeUnit.SECONDS);
 driver.get("http://www.google.com");
 ```
+
+Next: [[Tech: finding Web elements]]
