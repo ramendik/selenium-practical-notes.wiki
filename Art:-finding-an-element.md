@@ -8,7 +8,7 @@ Your target element, however, still has _some_ qualities. It usually has one or 
 
 To check if a class or tag name is unique, press **Ctrl+F** in Inspect mode and type the class name or tag name (important: it is case-sensitive). You can then look through the found instances of this substring. In most cases, however. class names and tag names are not unique.
 
-![](C:\Users\IBM_ADMIN\selenium_guide_screenshots\finding1.png)
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/finding1.png)
 
 In this screenshot, we want to click the flag icon. Class `itp_pod_image_link` appears to be unique on the page. But if more application panes appear on this dashboards, it might no longer be unique.
 
