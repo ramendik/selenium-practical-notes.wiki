@@ -18,7 +18,7 @@ WebDriver has many exceptions that correspond to different problems. The message
 * `NoSuchElementException` : a call to `findElement()` failed to find any element that matches the locator. (Note: `findElements()` does not throw this exception, instead, it returns an empty list in this case).
 * `StaleElementReferenceException` : a WebElement is pointing to an element that is not in the DOM. This means that since the code found the element the DOM has changed (and therefore the page content has changed, whether or not the change is visible to the user).  
 
-The following guides describe Java exception handling as applied to Selenium in detail, with good examples:
+To handle Selenium exceptions in the best way, it is important to understand Java exception handling in general. The following guides describe Java exception handling as applied to Selenium in detail, with good examples:
 
 * https://huddle.eurostarsoftwaretesting.com/exceptions-in-selenium-webdriver/
 * http://toolsqa.com/selenium-webdriver/exception-handling-selenium-webdriver/
