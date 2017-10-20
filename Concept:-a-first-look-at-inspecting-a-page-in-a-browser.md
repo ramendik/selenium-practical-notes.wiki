@@ -55,3 +55,5 @@ Inspect is a very useful feature and information from it is the basis for develo
 The most common case concerns rendering times – when you manipulate something in the UI and see the result in the DOM "instantly", a small time (a second or so) actually passes as the DOM is rendered, and you don't notice this when working with the Inspect feature. But if your code manipulates the same thing and tried to find something in the DOM immediately, it gets the "still rendering" version of the DOM, which you never saw in Inspect. 
 
 These and other similar "quirks" can cause a lot of frustration. We shall cover ways around them in the Art sections.
+
+Next: [[Concept: "Macro recording" vs. Manual coding; introduction to resilience]]
