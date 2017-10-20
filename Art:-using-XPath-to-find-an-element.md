@@ -13,7 +13,7 @@ Here, I describe a limited way of using XPath for finding elements. While it doe
 In this limited approach, an XPath expression consists of the initial path, the tag name, and the selection criteria. For example, in this XPath expression:
 
 ```xpath
-//div[contains(@class,'gridxRow') and .//td[@colid='msname' and normalize-space(.)='test row text']]
+//div[contains(@class,'gridxRow') and normalize-space(.)='test row text']
 ```
 `//` is the initial path, `div` is the tag name and everything inside the square brackets `[...]` is the selection criteria.
 
@@ -31,9 +31,31 @@ The initial path shows where the system should search for the element. `//` mean
 An XPath expression can consist of only the path. This is useful, for example, to find the immediate parent: 
 
 ```java
-webElement parentOfElement = someElement.findElement(By.xpath(".."))
+WebElement parentOfElement = someElement.findElement(By.xpath(".."))
 ```
 
 ### Tag name
 
-The tag name is, of course, the name of the HTML tag in the element. 
+The tag name is, of course, the name of the HTML tag in the element. If the tag name is not known, you can replace it with `*` to search for all elements that match the criteria. However, using `*` can make the search much slower. So if you know the tag name of the element you are looking for, put it in the XPath expression.
+
+The XPath expression can consist of an initial path and a tag name only, or even just a tag name. This can be useful if you want to find an element by its tag name and the element must be an immediate child of an element you have already found. For example, you can find all `<div>` elements immediately under a certain element:
+
+```java
+List<WebElement> divsUnderElement = someElement.findElements(By.xpath("div"));
+```
+
+Unfortunately, the tag name part fails to work if the actual tag name is a part of a _local namespace_. Usually, you can encounter local namespaces if you process tags within an `<svg>` tag (such as `<g>`). If you search for `.//g` using XPath, the search will not find the element. The simplest workaround is to use `*` as the tag name part and `local-name()='g'` in the selection criteria.
+
+### Selection criteria
+
+Selection criteria are the "fun part" of the limited XPath subset described here. They are placed in square brackets after the tag name. The system searches for an element that matches the criteria. You can use the following syntax elements in the criteria:
+
+* Numbers
+* Strings in single quotes `'example'`. While double quotes `"example"` are supported as well, double quotes are already string denominators in your Java code, so you would have to escape them. Using single quotes is more convenient.
+* Comparison operators: `=` for strings and numbers (**important: = not ==**), `<` and `>` for numbers
+* Logical operators: `and`, `or`, `not`
+* `@attribute` which returns the value of any attribute. For example, `@widget-id` returns the value of the attribute `widget-id` (if the element has an attribute of this name). With this feature, you can use XPath to search by _any_ attribute without looping through elements.
+* `contains(a,b)` which is true if string a contains substring b
+* `normalize-space(.)` which returns the text information under the element and under any subordinate elements, joined (similar to `getText()`). While `.` is the element, in the context of string comparisons it is converted to a string; however, there can be line breaks instead of spaces and other stray whitespace, which is normally filtrered out by HTML processing. `normalize-space(.)` returns the text in the form you normally work with.
+* `local-name()` which returns the tag name, ignoring any namespace issues.
+
