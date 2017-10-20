@@ -2,7 +2,7 @@ As we need to automate repetitive tasks when testing a Web UI, a "macro recordin
  
 However, this approach requires extra care and can fail. Such scripts are quick to develop – and then often break down (that is, fail to execute) as soon as there is a minor change in the UI. Sometimes a mere new build suffices to break them.
 
-A "macro recorder" records the elements with thich the user has interacted. It can record them by their absolute position in the DOM - "first <td> element under second <tr> element under fourth <table> element..." and so on (for those familiar with XPath – this is the full canonical XPath to every element). The next build, for some reason, adds an additional element somewhere or moves one around – and the script fails.
+A "macro recorder" records the elements with thich the user has interacted. It can record them by their absolute position in the DOM - "first `<td>` element under second `<tr>` element under fourth `<table>` element..." and so on (for those familiar with XPath – this is the full canonical XPath to every element). The next build, for some reason, adds an additional element somewhere or moves one around – and the script fails.
 
 Anther macro recorder might record the tag name and guess some combination of attributes – for example, id, or if id is absent, then class, and so on. But there is no guarantee that it chooses the attributes that will stay that way. For example, id is usually used by default if present, as it is unique in the DOM. However, in some cases (for example, in the Dojo toolkit) the id of elements can change every build. Also, in many cases the toolkit does not produce an id for an element and the class is not unique.
 
