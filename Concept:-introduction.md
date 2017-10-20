@@ -9,3 +9,6 @@ A Web user interface consists of _elements_. When users do anything with the int
 [[Concept: a first look at inspecting a page in a browser]]
 
 [[Concept: "Macro recording" vs. Manual coding; introduction to resilience]]
+
+
+Next: [[Concept: the Document Object Model (DOM), elements, attributes]]
