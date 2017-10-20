@@ -24,3 +24,6 @@ The clearly defined tech aspect, however, is not everything. Because Web UIs are
 [[Tech: screenshots]]
 
 [[Tech: waits]]
+
+
+Next: [[Tech: creating a WebDriver object (starting the browser), loading a page]]
