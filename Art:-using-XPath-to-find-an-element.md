@@ -1,4 +1,4 @@
-XPath is a powerful query language for XML. You can, in theory, find any node in any XML document using XPath.
+XPath is a powerful query language for XML. You can, in theory, find any node in any XML document, starting from the top or from any other node, using XPath.
 
 There are several versions of the XPath specification out there. You can be sure that XPath version 1 is supported. Anything else depends on the relationship between WebDriver and the particular browser, as WebDriver relies on browser support for XPath. According to http://acdcjunior.github.io/xpath-2-3-version-selenium-webdriver-support.html , in most cases WebDriver supports version 1.0 only.
 
