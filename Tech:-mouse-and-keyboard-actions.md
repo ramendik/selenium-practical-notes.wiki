@@ -19,3 +19,4 @@ Every method of the Actions class returns an Actions instance, so you can just c
 
 You can find a list of Actions methods here: https://seleniumhq.github.io/selenium/docs/api/java/org/openqa/selenium/interactions/Actions.html . Right-clicking is defined as "context click" in the list of methods; the rest should be clear.
 
+Next: [[Tech: frames (and finding them)]]
