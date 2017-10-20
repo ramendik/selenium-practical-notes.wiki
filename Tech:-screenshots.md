@@ -8,3 +8,5 @@ FileUtils.copyFile(snapshotTempFile, new File(fileName));
 ```
 
 Here, driver is a `WebDriver` instance and `fileName` is a `String` containing the fully qualified name of the file with a PNG extension.
+
+Next: [[Tech: waits]]
