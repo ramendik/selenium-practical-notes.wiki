@@ -39,7 +39,7 @@ However, sometimes searches can fail and throw an exception because you made a m
 
 ## Looping through elements 
 
-Sometimes there is no way to identify an element in an easy and unique way using simple searches, even while making use of ancestor elements. While XPath often presents a solution to such issues, this solution can be tricky to do correctly and is not always easy to maintain; we cover XPath searches in [[ART: usint XPath]]. 
+Sometimes there is no way to identify an element in an easy and unique way using simple searches, even while making use of ancestor elements. While XPath often presents a solution to such issues, this solution can be tricky to do correctly and is not always easy to maintain; we cover XPath searches in [[Art: using XPath]]. 
 
 In many cases you can use a loop to find such elements in a way that's easy to understand using a loop.
 
@@ -73,5 +73,35 @@ if (rowText == null) {
 rowText.click();
 ```
 
-## Tracking dynamic and elusive elements, debugging searches
+## Tracking dynamic and elusive elements
 
+Sometimes, an element is so elusive you can not find it in the Inspect window. Perhaps it is displayed for a short period of time. Or perhaps the clicking that is necessary to start Inspect changes the UI state.
+
+Note: After starting Inspect, one can click the UI again and see the changes in the open Inspect window. One can also right-click and select Inspect again to focus the window on any element. This trick can sometimes help "catch" an element; but other elements might remain, for some reason, impossible to inspect.
+
+There is, however, a way to trace elements that are dynamic or otherwise elusive - even though it includes a degree of guesswork.
+
+First, you need to find an element that is likely to be an ancestor to the elusive element. This can be, for example, a container of the dialog or table where the element shows up.
+
+Then you need to add logging of the full HTML code of this element to your Java application. Of course, this addition is temporary. 
+
+For example:
+
+```java
+WebElement container = driver.findElement("tableContainer");
+logger.info(container.getAttribute("outerHTML"));
+```
+
+(If you are not using log4J or a similar toolkit and do not have a logger object, use `system.out.println(container.getAttribute("outerHTML"))` instead.)
+
+Then paste the output into Notepad++, select XML as the language, select **Plugins > XML Tools > Pretty print (XML only - with line breaks)**, and investigate the full HTML layout of all elements under the selected element. Hopefully you can find the required element in the HTML code. Then you can work out a way for the code to find it using `findElement()`.
+
+The element might appear for some time only and might not be present at the moment this line of code is executed. In this case, you can output the HTML code several times, for example, every second:
+
+```java
+WebElement container = driver.findElement("tableContainer");
+for (int i=1;i>5;i++) {
+    logger.info(container.getAttribute("outerHTML"));
+    Thread.sleep(1000);
+}
+```
