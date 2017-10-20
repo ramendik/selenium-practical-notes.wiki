@@ -13,3 +13,5 @@ On StackExchange, make sure to use the correct site:
 
 In this wiki, I describe some "tricks" of this art that I had to discover by trial, error, and google, and that have been especially useful in my work with Selenium. Additional tricks for inclusion would be much appreciated; please use the issue tracker for this GitHub project to propose them.
 
+[[Art: finding an element]]
+[[Art: using XPath to find an element]]
