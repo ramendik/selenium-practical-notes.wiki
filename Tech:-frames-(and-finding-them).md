@@ -42,3 +42,5 @@ In this example, the iframe parent is not immediately visible because the tree i
 We click on the entry to view the `iframe` element:
 
 ![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/iframe3.png)
+
+Next: [[Tech: exceptions (error handling)]]
