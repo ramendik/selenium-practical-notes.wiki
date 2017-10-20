@@ -11,3 +11,5 @@ In manual development with Selenium WebDriver, you develop the code for the test
 Selenium code that is developed carefully can be _resilient_ to minor UI changes. When more major UI changes happen, sometimes you need to have a branch in the code depending on the version of the UI. But branches are harder to maintain and you would have to track the version of the UI in each tested environment manually. There are several ways to automate working with a changed UI, each of them can be more or less appropriate in any given situation. We shall cover them in the art section.
 
 This is not to say that no macro recording approach is ever appropriate, of course. But recording vs manual coding needs to be a cost-benefit balance; "simpler development" does not equal "better". This particular documentation focises on manual coding.
+
+Next: [[Tech: introduction]]
