@@ -20,7 +20,7 @@ In the screenshot above, the `div` element that is the immediate parent of the h
 
 So first we need to find a reliable ancestor element. To do this, we follow the tree upwards in Inspect view. In this particular case, we are lucky. Such an element does exist and it encompasses just one application pane. It has `id="My Components"`
 
-![](C:\Users\IBM_ADMIN\selenium_guide_screenshots\finding2.png)
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/finding2.png)
 
 Therefore, we can find the element we need in two steps:
 ```java
@@ -45,13 +45,13 @@ In many cases you can use a loop to find such elements in a way that's easy to u
 
 For example, we want to click "KBI_Nodejs_App_RT_High" in the table in this screenshot:
 
-![](C:\Users\IBM_ADMIN\selenium_guide_screenshots\finding3.png)
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/finding3.png)
 
 The element with the text is a `<span>` without attributes. While close ancestor elements (representing this row in the table) do have attributes, none of these attributes includes the text that we know. So we have to find the `<span>` element using its text.
 
 But we do know that the element must be inside the table. Therefore, we track the parent element that contains the entire table and has a stable id. We find this element and it has `id="dataGridId"`
 
-![](C:\Users\IBM_ADMIN\selenium_guide_screenshots\finding3.png)
+![](https://github.com/ramendik/selenium-practical-notes/blob/master/screenshots/finding4.png)
 
 So to find the row text and click it, our code must first find the dataGridId element and then loop through the `<span>` elements in it:
 
