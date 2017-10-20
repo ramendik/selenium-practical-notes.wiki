@@ -54,3 +54,5 @@ for (WebElement menuItem : menuItems) {
         break;
     }
 }
+
+Next: [[Tech: interacting with a Web element and inspecting it]]
