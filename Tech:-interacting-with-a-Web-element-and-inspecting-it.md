@@ -41,3 +41,5 @@ There are other special attributes; you can find the details at https://selenium
 Sometimes you need to inspect the way the element looks. You can use the getCssValue() method of a WebElement object to do this: `String getCssValue(String propertyName)` 
 
 The list of CSS properties is available here: https://www.w3schools.com/cssref/ . Shorthand properties are not returned (you can read "background-color" but not "background"). Colors are always returned as rgba values (for exampe, "rgba(0, 255, 0, 1)" if the HTML source code has "green").
+
+Next: [[Tech: JavaScript execution]]
