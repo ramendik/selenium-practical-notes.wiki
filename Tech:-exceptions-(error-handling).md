@@ -22,3 +22,5 @@ To handle Selenium exceptions in the best way, it is important to understand Jav
 
 * https://huddle.eurostarsoftwaretesting.com/exceptions-in-selenium-webdriver/
 * http://toolsqa.com/selenium-webdriver/exception-handling-selenium-webdriver/
+
+Next: [[Tech: screenshots]]
