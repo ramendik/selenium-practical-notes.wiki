@@ -105,3 +105,5 @@ for (int i=1;i>5;i++) {
     Thread.sleep(1000);
 }
 ```
+
+Next: [[Art: using XPath to find an element]]
