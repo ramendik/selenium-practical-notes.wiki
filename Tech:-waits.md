@@ -12,6 +12,14 @@ The implicit wait is a WebDriver feature that simply continues to search for an 
 
 You can set a different value, for example, 20 seconds. Then, when your code has a `FindElement` call and the element is not found, an exception is not thrown at once. Instead, for 20 seconds WebDriver tries again and again to find the element using the same locator (for example, id, class name, or xpath). If the element is eventually found, execution of the code continues uninterrupted. If the element is not found duting the timeout, a `NoSuchElementException` is finally thrown.
 
+To set the implicit wait timeout in seconds, use the following WebDriver call:
+
+```java
+driver.manage().timeouts().implicitlyWait(TimeoutSeconds, TimeUnit.SECONDS);
+```
+
+where `driver` is the `WebDriver` object and `TimeOutseconds` is an int value. Use a value of 0 to disable implicit waiting.
+
 ## Explicit wait
 
 As opposite to implicit waits, all other waits in the context of Selenium are called "explicit waits".
@@ -86,3 +94,64 @@ WebElement exampleElement = (new WebDriverWait(driver, 20)).until(new ConditionC
 
 This example waits until an element with class `"welcome"` appears and is clickable within the `frame` or `iframe` element with `id="contentframe"` ; the frame element itself can disappear and reappear without disrupting the wait. If such an element is not present after 20 seconds, a `TimeoutException` is thrown. 
 
+== Implicit and explicit waits in the same code
+
+Obviously, WebDriverWait can achieve much more diverse kinds of waiting than the use of implicit wait timeouts. Implicit waits works only when searching for an element. It does not allow waiting for an element to become visible, to disappear, and so on.
+
+However, implicit waits are a very convenient solution for a very common problem - UIs that can take a small time to render. Any AJAX UI can turn out to be like that, and as small delays are very hard to notice when using the UI manually, one often discovers the problem only after seeing exceptions in Selenium code. If one sets an implicit wait timeout, the laggy UI is handled transparently.
+
+Unfortunately, when an implicit wait timeout is set, explicit fluent waits (WebDriverWait) can become too long. This normally manifests when the WebDrivrWait call waits for some element to disappear. When the element does disappear, the implicit wait causes WebDriver to keep searching for it for some time. Therefore, the explicit wait finishes later than it should.
+
+The handy saying is "do not mix explicit and implicit waits". 
+
+Some sources say that, to avoid this problem, it is best not to use implicit waits at all. The viewpoint is explained on the following pages:
+
+* https://sqa.stackexchange.com/questions/12583/is-it-a-bad-practice-to-use-implicit-wait-in-selenium-webdriver-should-one-use
+* https://stackoverflow.com/questions/10404160/when-to-use-explicit-wait-vs-implicit-wait-in-selenium-webdriver/28067495#28067495 (while the question is about Python, the answer applies equally to Java)
+
+Unfortunately, in a typical laggy AJAX UI, not using implicit waits can make development significantly more complicated. A need to wait a split second can exist at every element search. So one would need to replace every single call to `findElement()` with a call to an explicit wait. Moreover, consider the following typical way of finding an element:
+
+```java
+WebElement containerElement = driver.findElement(By.id("container"));
+WebElement buttonElement = containerElement.findElement(By.className("button"));
+```
+
+In this search, we first find the container, and then the button element within the container. There might be more elements with class `"button"` elsewhere on the page, but we need the one inside the container, so we need to find the container first.
+
+But in a laggy UI, the button element might take a second to render even when the container is already available.
+
+With implicit waits, the code will work normally. But there is no easy way to make it work correctly without implicit waits, because all ExpectedConditions search for elements directly from the driver. We would have to develop a custom condition or to replace the two searches with a single complicated XPath search.
+
+Therefore, in the opinion of this author (Mikhail Ramendik), implicit waits are, or better or worse, an essential tool. And yet they interfere with explicit waits (WebDriverWait).
+
+The suggested solution is to disable implicit waiting (set the timeout to 0), execute the explicit wait, then set the implicit wait timeout again. For predictable code behaviour, it is important to set the timeout in any event, even if the explicit wait throws an exception. A **try ... finally*** block is useful for the purpose. 
+
+To avoid littering your code with implicit wait setting and **try ... finally*** blocks, you can use the following utility method:
+
+```java
+	public static void waitFor(ExpectedCondition<?> condition,int timeoutSeconds) throws Exception {
+	    setImplicitWait(0);
+	    try {
+	        (new WebDriverWait(driver, timeoutSeconds)).until(condition);
+	    } finally {
+	        setImplicitWait(WAIT_REGULAR);
+	    }
+	}
+```
+
+here, `WAIT_REGULAR` is the constant defining the regular implicit wait timeout in your application (for example, 20 seconds). 
+
+Now, to wait for any condition, just call `waitFor(condition,timeout)` . Unfortunately, with this method, if the condition returns a WebElement, you will not be able to use the value and will have to find the element again. But you can implement a separate method for these cases:
+
+```java
+	public static WebElement waitForWithReturn(ExpectedCondition<WebElement> condition,int timeoutSeconds) throws Exception {
+	    setImplicitWait(0);
+            WebElement result = null;
+	    try {
+	        result = (new WebDriverWait(driver, timeoutSeconds)).until(condition);
+	    } finally {
+	        setImplicitWait(WAIT_REGULAR);
+	    }
+            return result;
+	}
+```
