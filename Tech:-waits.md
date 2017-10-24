@@ -155,3 +155,5 @@ Now, to wait for any condition, just call `waitFor(condition,timeout)` . Unfortu
             return result;
 	}
 ```
+
+Next: [[Art: introduction]]
