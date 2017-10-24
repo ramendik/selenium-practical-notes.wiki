@@ -56,6 +56,27 @@ Selection criteria are the "fun part" of the limited XPath subset described here
 * Logical operators: `and`, `or`, `not`
 * `@attribute` which returns the value of any attribute. For example, `@widget-id` returns the value of the attribute `widget-id` (if the element has an attribute of this name). With this feature, you can use XPath to search by _any_ attribute without looping through elements.
 * `contains(a,b)` which is true if string a contains substring b
-* `normalize-space(.)` which returns the text information under the element and under any subordinate elements, joined (similar to `getText()`). While `.` is the element, in the context of string comparisons it is converted to a string; however, there can be line breaks instead of spaces and other stray whitespace, which is normally filtrered out by HTML processing. `normalize-space(.)` returns the text in the form you normally work with.
+* `normalize-space(.)` which returns the text information under the element and under any subordinate elements, joined (similar to `getText()`). While `.` is the element, in the context of string comparisons it is converted to a string; however, there can be line breaks instead of spaces and other stray whitespace, which is normally filtered out by HTML processing. `normalize-space(.)` returns the text in the form you normally work with.
+* `text()` which returns the text information under the element _excluding_ subordinate elements. Use this function to find the element that immediately contains the text. For example, with `<a><b>mytext</b></a>`, the xpath criterion `text()='mytext'` applies to `<b>` but not `<a>`. But `normalize-space(.)='mytext'` applies to `<b>` and to `<a>`. 
 * `local-name()` which returns the tag name, ignoring any namespace issues.
 
+## XPath selection examples 
+
+Finding the title bar on a page. The title bar has `titlebar main` in the class, but there are other elements with just `titlebar` or just `main`, so one has to search for these two together, divided by a space.
+
+```java
+WebElement titlebar = driver.findElement(By.xpath("//div[contains(@class,'titlebar main')]"));
+```
+
+Finding a button in a button bar. While the button bar has an id, the buttons within it have to be distinguished using the `aria-label` attribute. So the code uses XPath to access that attribute.
+
+```java
+WebElement bmBarItems = driver.findElement(By.id("bm-bar-items"));
+WebElement backButton = bmBarItems.findElement(By.xpath("//span[contains(@aria-label,'Back')]"));
+```
+
+Finding a menu item by its text. The drop down menu list is already selected, but we need to find the element that contains the text of the required item. `itemName` is a string containing the item text.
+
+```java
+WebElement menuItem = dropdownMenuList.findElement(By.xpath(".//*[text()='" + itemName + "']"));
+```
