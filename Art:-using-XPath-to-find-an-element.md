@@ -119,3 +119,5 @@ As XPath is a complicated language and the Java IDE provides no highlighting or 
 * If you have removed all the selection criteria, the XPath expression now just has the path and tag name (`.//div`), and the selection still finds nothing, it is likely that the tag name is a part of a local namespace. Try `.//*[local-name()='div']` instead; if it works, add `and` with the other criteria.
 
 * If you can not formulate a complete working criterion because it fails for an unknown reason, simply use `findElements()` to select several elements including the required element, then loop through them to find the correct one. You can also use websites like StackOverflow to ask why your XPath expression does not work, but be sure to provide the full expression and the relevant snippets from the HTML page.
+
+Next: [[Art: Example of a tricky search]]
