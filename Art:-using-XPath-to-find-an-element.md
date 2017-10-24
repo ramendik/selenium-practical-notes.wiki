@@ -77,6 +77,46 @@ WebElement backButton = bmBarItems.findElement(By.xpath("//span[contains(@aria-l
 
 Finding a menu item by its text. The drop down menu list is already selected, but we need to find the element that contains the text of the required item. `itemName` is a string containing the item text.
 
-```java
 WebElement menuItem = dropdownMenuList.findElement(By.xpath(".//*[text()='" + itemName + "']"));
 ```
+
+Find all nodes of a list that have the predefined text (which is in the `text` String variable). The parent element containing the list itself is already found; nodes of this list have `gridxCellContent` in their class.
+
+```java
+List<WebElement> nodes = list.findElements(By.xpath(".//div[contains(@class,'gridxCellContent') and normalize-space(.)='" + text + "']"));
+```
+
+
+## Child element as a part of selection criteria
+
+As mentioned above, the full feature set of XPath is much bigger; the use of advanced features can make an XPath query arcane, hard to read, to debug, and to maintain.
+
+However, there is one particular feature that is, while more complicated than the limited set described above, often useful. You can add a child element to the selection criteria when searching for an element.
+
+In this case, a full element selection expression (initial path, name, criteria) becomes a part of the criteria. This is far easier to explain by example:
+
+```xpath
+//div[contains(@class,'container') and .//span[contains(@class,'button')]]
+```
+
+This XPath expression selects all `<div>` elements in the page that:
+
+* Have `container` in their class and
+* have at least one `<span>` child element that has `button` in its class
+
+### Advanced selection example
+
+
+## Debugging an XPath selection
+
+As XPath is a complicated language and the Java IDE provides no highlighting or other aid for XPath expressions, errors in XPath are common. The typical manifestation is an exception when trying to search for an element using XPath; if using `findElements()`, an empty list might be returned instead of an exception. There are a few ways to debug XPath element selection.
+
+* Log and review the message that the expression displays. If an XPath expression is invalid (for example, some brackets were mixed up), the expression usually notes this fact.
+
+* Use online XPath validation sites like https://www.freeformatter.com/xpath-tester.html
+
+* Simplify the expression temporarily (but save the original expression, for example, by making a copy and commenting it out). For example, if `.//div[@a='b' and @b=0]` finds nothing and should find the required element, try `.//div[@a='b']`; if that still fails, try `.//div`. If at some point elements are found, log their `getAttribute('outerHTML')` to check if the required element is among them. If it is, then the search criterion you have just removed is the problem. 
+
+* If you have removed all the selection criteria, the XPath expression now just has the path and tag name (`.//div`), and the selection still finds nothing, it is likely that the tag name is a part of a local namespace. Try `.//*[local-name()='div']` instead; if it works, add `and` with the other criteria.
+
+* If you can not formulate a complete working criterion because it fails for an unknown reason, simply use `findElements()` to select several elements including the required element, then loop through them to find the correct one. You can also use websites like StackOverflow to ask why your XPath expression does not work, but be sure to provide the full expression and the relevant snippets from the HTML page.
