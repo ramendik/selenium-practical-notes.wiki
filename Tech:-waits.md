@@ -124,9 +124,9 @@ With implicit waits, the code will work normally. But there is no easy way to ma
 
 Therefore, in the opinion of this author (Mikhail Ramendik), implicit waits are, or better or worse, an essential tool. And yet they interfere with explicit waits (WebDriverWait).
 
-The suggested solution is to disable implicit waiting (set the timeout to 0), execute the explicit wait, then set the implicit wait timeout again. For predictable code behaviour, it is important to set the timeout in any event, even if the explicit wait throws an exception. A **try ... finally*** block is useful for the purpose. 
+The suggested solution is to disable implicit waiting (set the timeout to 0), execute the explicit wait, then set the implicit wait timeout again. For predictable code behaviour, it is important to set the timeout in any event, even if the explicit wait throws an exception. A **try ... finally** block is useful for the purpose. 
 
-To avoid littering your code with implicit wait setting and **try ... finally*** blocks, you can use the following utility method:
+To avoid littering your code with implicit wait setting and **try ... finally** blocks, you can use the following utility method:
 
 ```java
 	public static void waitFor(ExpectedCondition<?> condition,int timeoutSeconds) throws Exception {
