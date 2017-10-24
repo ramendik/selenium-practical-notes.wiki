@@ -16,6 +16,8 @@ For tables of contents, see the pages of the sections:
 
 [[Tech: introduction]]
 
+[[Art: introduction]]
+
 Feedback is welcome to mr@ramendik.ru ; you can also use the issue tracking system for this GitHub project.
 
 The following license applies to the entire content of this wiki, with documentation being a kind of software:
