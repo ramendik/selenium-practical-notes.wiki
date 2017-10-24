@@ -17,4 +17,8 @@ In this wiki, I describe some "tricks" of this art that I had to discover by tri
 
 [[Art: using XPath to find an element]]
 
+[[Art: Example of a tricky search]]
+
+[[Art: Debugging the failing click]]
+
 Next: [[Art: finding an element]]
