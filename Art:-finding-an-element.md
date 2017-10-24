@@ -73,6 +73,10 @@ if (rowText == null) {
 rowText.click();
 ```
 
+## Unpacking drop-down menus
+
+In an AJAX drop-down menu, when you click the arrow, the drop-down list is often rendered as a separate element. This happens dynamically. To control the menu from your code, you often have to open the Inspect window and inspect the menu launcher element first, then click it (withoug closing the Inspect window), and then inspect the newly created element.
+
 ## Tracking dynamic and elusive elements
 
 Sometimes, an element is so elusive you can not find it in the Inspect window. Perhaps it is displayed for a short period of time. Or perhaps the clicking that is necessary to start Inspect changes the UI state.
