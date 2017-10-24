@@ -104,8 +104,7 @@ This XPath expression selects all `<div>` elements in the page that:
 * Have `container` in their class and
 * have at least one `<span>` child element that has `button` in its class
 
-### Advanced selection example
-
+For a sample element search that uses this feature, see [[Art: Example of a tricky search]]
 
 ## Debugging an XPath selection
 
