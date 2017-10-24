@@ -110,4 +110,6 @@ for (int i=1;i>5;i++) {
 }
 ```
 
+Finally, if an element simply fails to be found for no clear reason. double-check if it might be inside a `<frame>` or `<iframe>` element, and that if it is, WebDriver is switched to the frame. See [[Tech: frames (and finding them)]].
+
 Next: [[Art: using XPath to find an element]]
