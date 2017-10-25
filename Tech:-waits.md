@@ -4,7 +4,7 @@ Delays of a second or less are often not noticed by the user. But even these sma
 
 Other things in UIs might require waiting, too. For example, an entire panel might need to be rendered completely before a certain button becomes responsive. The button itself might be drawn earlier, but not become clickable while the rest of the panel renders.
 
-Several mechanisms for waiting are available in Selenium WebDriver. We describe the mechanisms here; we add more information about using them for some tricky cases in [[Art: waiting]].
+Several mechanisms for waiting are available in Selenium WebDriver. We describe the mechanisms here; we add more information about using them for some specific cases in [[Art: waiting]].
 
 ## Implicit wait
 
