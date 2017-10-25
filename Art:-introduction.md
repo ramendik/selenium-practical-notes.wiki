@@ -21,4 +21,6 @@ In this wiki, I describe some "tricks" of this art that I had to discover by tri
 
 [[Art: Debugging the failing click]]
 
+[[Art: waiting]]
+
 Next: [[Art: finding an element]]
