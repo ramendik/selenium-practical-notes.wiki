@@ -36,3 +36,14 @@ It can be a good idea to add a small timed wait after waiting for the loading in
 
 ## Waiting for loading without an indicator
 
+Sometimes, a UI can take time to load and no "loading indicator" is available. 
+
+If the time is only a few seconds, implicit waiting (if you are using it) can suffice for this case. However, the loading can take much longer. Moreover, before the loading ends, some elements might be available, but show wrong data or not work when clicked.
+
+In such a case, it is best to work out an element in the UI that is displayed only when the page has fully loaded. This might be an element that your test suite does not even interact with. It just has to appear among the last "batch" of rendered objects. 
+
+It is usually possible to observe the loading process carefully and note which parts of the UI take the longest time to appear. Then, when the loading is over, use Inspect on these parts of the UI and determine how ti find the leement. 
+
+When the element is found, use `ExpectedConditions.elementToBeClickable()` to wait for it in the code. For details, see [[Tech: waits]].
+
+(No Next link is available because this is the last page of the sequence at the moment)
