@@ -2,6 +2,8 @@ To view the contents of the DOM and to see how particular UI elements are presen
 
 If you have installed the Firebug extension in Firefox, an **Inspect with Firebug** option is available. It provides inspection of the same DOM with a different UI.
 
+_Note: this wiki uses Inspect in Chrome for its examples._
+
 When you see the inspected DOM, you can scroll it and hover over, or click, different parts; the browser will highlight the parts of the UI represented by these DOM elements. You can "expand" elements to see child (subordinate) elements.
 
 For example, let us examine the Application Dashboard in IBM Application Performance Management (publicly available SaaS version as of October 2017).
