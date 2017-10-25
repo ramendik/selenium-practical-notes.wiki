@@ -6,7 +6,7 @@ While a number of Selenium WebDrver tutorials exist, the ones I (Mikhail Ramendi
 
 The document is a reflection of the experience that I have gathered over a year of using Selenium WebDriver in IBM testing (Application performance Management and BlueMix Application Monitoring). To use this document fully, you must be able to understand the basics of Java and to build and run a Java application. (Selenium is available for other languages including Python but this document uses Java syntax). You also need some understanding of XML.
 
-The required tools are Google Chrome, v8 JVM, a Java IDE (this document assumes Eclipse), and Notepad++. Setting them up is not covered. Setting up a Selenium build is covered very briefly.
+The required tools are Google Chrome, v8 JVM, and Notepad++. A Java IDE is preferrable (for example, Eclipse). Setting them up is not covered. Setting up a Selenium build is covered very briefly.
 
 You can read this wiki sequentially as a tutorial. Start at [[Concept: introduction]] and follow "Next" links.
 
